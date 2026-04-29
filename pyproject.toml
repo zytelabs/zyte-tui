@@ -1,0 +1,20 @@
+[project]
+name = "zyte-tui"
+version = "0.1.0"
+description = "A TUI wrapper around zyte-cli for interactive web data extraction"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "textual==8.2.4",
+    "zyte-cli",
+]
+
+[project.scripts]
+zyte-tui = "zyte_tui.app:main"
+
+[tool.uv.sources]
+zyte-cli = { path = "../zyte-cli", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
